@@ -1,0 +1,1365 @@
+:root {
+  --bg: #0b0e12;
+  --panel: #12161c;
+  --panel-2: #181d25;
+  --border: #232a35;
+  --text: #d7dde6;
+  --muted: #7c8696;
+  --accent: #4c9aff;
+  --up: #22c37a;
+  --down: #f0505a;
+  --up-bg: rgba(34, 195, 122, 0.14);
+  --down-bg: rgba(240, 80, 90, 0.14);
+  --warn: #e0b341;
+  --warn-bg: rgba(224, 179, 65, 0.12);
+  --radius: 4px;
+  --gap: 8px;
+  --font: system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+a {
+  color: var(--accent);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- layout ---------- */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 12px;
+  height: 42px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+}
+
+.nav a:hover {
+  color: var(--text);
+}
+
+.nav a.active {
+  color: var(--text);
+  background: var(--panel-2);
+}
+
+.header-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.email {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.status-pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.status-pill[data-state='open'] .dot {
+  background: var(--up);
+}
+
+.status-pill[data-state='connecting'] .dot {
+  background: var(--warn);
+}
+
+.status-pill[data-state='error'] .dot {
+  background: var(--down);
+}
+
+.ks-indicator {
+  padding: 2px 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.ks-indicator.on {
+  color: #fff;
+  background: var(--down);
+  border-color: var(--down);
+  font-weight: 700;
+}
+
+.app-main {
+  flex: 1;
+  padding: var(--gap);
+  min-height: 0;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.banner-danger {
+  background: var(--down);
+  color: #fff;
+}
+
+.banner-danger .btn {
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.banner-warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px;
+  min-width: 0;
+}
+
+.panel-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* Fixed height: the mixed fonts would otherwise change it with what is shown. */
+.panel-title-split {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  height: 18px;
+  line-height: 18px;
+}
+
+.panel-title-split > span {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.settings {
+  max-width: 720px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 12px;
+}
+
+.pad {
+  padding: 8px 0;
+}
+
+.center {
+  text-align: center;
+}
+
+.pos {
+  color: var(--up);
+}
+
+.neg {
+  color: var(--down);
+}
+
+.flat {
+  color: var(--text);
+}
+
+.error-text,
+.danger-text {
+  color: var(--down);
+}
+
+.error-text {
+  margin-top: 4px;
+}
+
+.ok-text {
+  color: var(--up);
+  margin-top: 4px;
+}
+
+.note {
+  color: var(--warn);
+  margin: 8px 0 0;
+}
+
+/* ---------- controls ---------- */
+
+.btn {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-sm {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-buy {
+  background: var(--up);
+  border-color: var(--up);
+  color: #04140c;
+  font-weight: 700;
+}
+
+.btn-sell {
+  background: var(--down);
+  border-color: var(--down);
+  color: #fff;
+  font-weight: 700;
+}
+
+.btn-danger {
+  border-color: var(--down);
+  color: var(--down);
+}
+
+.banner-danger .btn-danger,
+.btn-sell.btn-danger {
+  color: #fff;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0 4px;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.seg button {
+  background: transparent;
+  border: none;
+  padding: 4px 10px;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.seg button + button {
+  border-left: 1px solid var(--border);
+}
+
+.seg button.active {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.seg.full {
+  display: flex;
+}
+
+.seg.full button {
+  flex: 1;
+}
+
+input:not([type='checkbox']) {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 8px;
+  width: 100%;
+  font-family: var(--mono);
+}
+
+input:focus {
+  outline: 1px solid var(--accent);
+  border-color: var(--accent);
+}
+
+input:disabled {
+  opacity: 0.5;
+}
+
+.inline-input {
+  width: 90px !important;
+  padding: 2px 6px !important;
+  text-align: right;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.field > span {
+  color: var(--muted);
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.field-error {
+  color: var(--down);
+  font-style: normal;
+  font-size: 12px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 12px;
+  margin: 8px 0;
+}
+
+.kv dt {
+  color: var(--muted);
+}
+
+.kv dd {
+  margin: 0;
+  text-align: right;
+  font-family: var(--mono);
+}
+
+.kv.wide dd {
+  text-align: left;
+}
+
+/* ---------- tables ---------- */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table th {
+  color: var(--muted);
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+}
+
+.table.compact td {
+  padding: 2px 4px;
+  border-bottom: none;
+}
+
+.table .num {
+  text-align: right;
+  font-family: var(--mono);
+}
+
+.table .actions {
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.table tr.clickable {
+  cursor: pointer;
+}
+
+.table tr.clickable:hover {
+  background: var(--panel-2);
+}
+
+.row-error td {
+  border-bottom: 1px solid var(--border);
+}
+
+.table-scroll {
+  overflow: auto;
+  max-height: 260px;
+}
+
+.table-scroll.short {
+  max-height: 320px;
+}
+
+/* ---------- modal ---------- */
+
+.modal {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+  min-width: 320px;
+  max-width: 480px;
+}
+
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal h3 {
+  margin: 0 0 12px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.confirm-line {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.confirm-symbol {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* ---------- trade page ---------- */
+
+.trade-grid {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 25vw, 360px) 300px;
+  /* 266px: header, page padding, gap and the open-orders row, so both rows fill the window.
+     `auto`: open indicator panes may need more than the viewport share. */
+  grid-template-rows: minmax(max(520px, 100vh - 266px), auto) minmax(200px, auto);
+  grid-template-areas:
+    'chart market order'
+    'open open open';
+}
+
+.area-chart {
+  grid-area: chart;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.symbol-tabs {
+  align-self: flex-start;
+}
+
+.symbol-tabs button {
+  padding: 5px 16px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.symbol-tabs button.active {
+  background: var(--accent);
+  color: #06121f;
+}
+
+/* The book is as tall as the levels received; the trade list takes the rest of the column. */
+.area-market {
+  grid-area: market;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+.area-order {
+  grid-area: order;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+.area-order .order-panel {
+  flex: 1 0 auto;
+}
+
+.area-open {
+  grid-area: open;
+}
+
+.area-trades {
+  /* 0px basis: the list must not make the row taller. */
+  flex: 1 1 0px;
+  min-height: 160px;
+}
+
+.trades {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.trades-scroll {
+  flex: 1 1 0px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.trades .table {
+  table-layout: fixed;
+}
+
+/* Trade prices run down the same middle line as the book prices above them. */
+.trades .table :is(th, td):nth-child(2) {
+  text-align: center;
+}
+
+.chart-panel {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Over the bottom left corner of the chart, above its time axis: older bars come in on that side. */
+.chart-note {
+  position: absolute;
+  bottom: 34px;
+  left: 8px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  max-width: calc(100% - 90px);
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+  font-size: 12px;
+}
+
+.chart-note.muted {
+  pointer-events: none;
+}
+
+.chart-note .error-text {
+  margin: 0;
+}
+
+.chart-note.fading {
+  animation: chart-note-out 4s forwards;
+}
+
+@keyframes chart-note-out {
+  80% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.toolbar.tools .btn {
+  padding: 2px 6px;
+}
+
+.chart-canvas {
+  /* 0px basis: the drawn chart must not hold the panel open after panes are closed. min-height is set by CandleChart. */
+  flex: 1 1 0px;
+  position: relative;
+}
+
+.orderbook {
+  --book-row: 22px;
+  --book-best: 30px;
+}
+
+.book-stale {
+  color: var(--warn);
+}
+
+.book-held {
+  margin-right: 6px;
+  color: var(--text);
+}
+
+.book-time,
+.book-spread,
+.last-price,
+.book-row,
+.book-total strong,
+.book-ratio {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.book-summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  padding: 6px 0 8px;
+  border-top: 1px solid var(--border);
+}
+
+.book-label {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.book-label + .book-label {
+  text-align: right;
+}
+
+.last-price {
+  justify-self: start;
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+
+button.last-price {
+  cursor: pointer;
+}
+
+.last-change {
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.book-spread {
+  font-size: 14px;
+  text-align: right;
+}
+
+.book-spread .muted {
+  font-size: 12px;
+}
+
+/* Bids on the left and asks on the right, both starting from the price in the middle. */
+.book-head,
+.book-ladder,
+.book-totals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 2px;
+}
+
+.book-cols,
+.book-row {
+  display: grid;
+  align-items: center;
+  column-gap: 4px;
+  text-align: right;
+}
+
+/* Price and volume have fixed columns; my order takes what it needs from the cumulative column, not from them. */
+.bid > .book-row,
+.book-cols.bid {
+  grid-template: 'mine cum vol price' / auto minmax(0, 1fr) 46px 46px;
+  padding: 0 6px 0 0;
+}
+
+.ask > .book-row,
+.book-cols.ask {
+  grid-template: 'price vol cum mine' / 46px 46px minmax(0, 1fr) auto;
+  padding: 0 0 0 6px;
+}
+
+.book-cols {
+  padding-bottom: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.book-cols .price,
+.book-row .price {
+  grid-area: price;
+}
+
+.book-cols .vol,
+.book-row .vol {
+  grid-area: vol;
+}
+
+.book-cols .cum,
+.book-row .cum {
+  grid-area: cum;
+}
+
+.book-row .mine {
+  grid-area: mine;
+}
+
+.ask > .book-row .price,
+.book-cols.ask .price {
+  text-align: left;
+}
+
+.book-cols.bid .price {
+  color: var(--up);
+}
+
+.book-cols.ask .price {
+  color: var(--down);
+}
+
+.ask > .book-row .cum,
+.book-cols.ask .cum {
+  padding-right: 4px;
+}
+
+.book-ladder {
+  /* Set by the row count alone. A deeper book than expected scrolls instead of pushing the trades away. */
+  height: calc(var(--book-best) + var(--book-row) * (min(var(--rows), 15) - 1) + 2px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.book-row {
+  position: relative;
+  width: 100%;
+  height: var(--book-row);
+  background: none;
+  border: none;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.book-row.best {
+  height: var(--book-best);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.book-row[aria-disabled='true'] {
+  cursor: default;
+}
+
+/* On touch screens the hover would stay on the row after its price has moved on. */
+@media (hover: hover) {
+  .book-row:not([aria-disabled='true']):hover {
+    box-shadow: inset 0 0 0 1px var(--muted);
+  }
+}
+
+.book-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.book-row > span {
+  position: relative;
+}
+
+/* The button itself takes the press: a volume replaced while pressed would take the click with it. */
+.book-row > span,
+.last-price > span {
+  pointer-events: none;
+}
+
+.book-row > .bar {
+  position: absolute;
+  inset: 1px 0;
+  transition: transform 150ms ease-out;
+}
+
+.bid > .book-row > .bar {
+  background: var(--up-bg);
+  transform-origin: right;
+}
+
+.ask > .book-row > .bar {
+  background: var(--down-bg);
+  transform-origin: left;
+}
+
+.bid > .book-row.best {
+  background: var(--up-bg);
+}
+
+.ask > .book-row.best {
+  background: var(--down-bg);
+}
+
+.bid > .book-row .price {
+  color: var(--up);
+}
+
+.ask > .book-row .price {
+  color: var(--down);
+}
+
+/* The level the last trade was made at. */
+.book-row .price.is-last {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.book-row .cum {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+
+/* One level per side: the two best quotes, price over volume, facing each other. */
+.orderbook.top-only {
+  --book-best: 64px;
+}
+
+.top-only .book-cols {
+  display: block;
+}
+
+.top-only .book-cols.ask {
+  text-align: left;
+}
+
+.top-only .book-row .cum {
+  display: none;
+}
+
+.top-only .bid > .book-row.best {
+  grid-template: 'mine price' auto 'mine vol' auto / minmax(0, 1fr) auto;
+  align-content: center;
+}
+
+.top-only .ask > .book-row.best {
+  grid-template: 'price mine' auto 'vol mine' auto / auto minmax(0, 1fr);
+  align-content: center;
+}
+
+.top-only .book-row.best .price {
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.top-only .book-row.best .vol {
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.top-only .ask > .book-row.best .vol {
+  justify-self: start;
+}
+
+.top-only .bid > .book-row.best .mine {
+  justify-self: start;
+}
+
+.top-only .ask > .book-row.best .mine {
+  justify-self: end;
+}
+
+.book-note {
+  grid-column: 1 / -1;
+  height: 18px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.mine {
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--accent);
+  color: #06121f;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.book-row .vol {
+  border-radius: 2px;
+}
+
+/* A growing level lights up briefly, a shrinking one dims. */
+.book-row .vol.more {
+  animation: vol-more 400ms ease-out;
+}
+
+.book-row .vol.less {
+  animation: vol-less 400ms ease-out;
+}
+
+@keyframes vol-more {
+  from {
+    background: rgba(215, 221, 230, 0.12);
+  }
+}
+
+@keyframes vol-less {
+  from {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-row > .bar {
+    transition: none;
+  }
+
+  .book-row .vol.more,
+  .book-row .vol.less {
+    animation: none;
+  }
+}
+
+.book-none {
+  display: grid;
+  place-items: center;
+}
+
+.book-message {
+  grid-column: 1 / -1;
+}
+
+.book-message .error-text {
+  margin: 0;
+}
+
+.book-totals {
+  row-gap: 4px;
+  padding-top: 6px;
+  font-size: 12px;
+}
+
+.book-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  height: 18px;
+  line-height: 18px;
+  padding: 0 6px 0 0;
+}
+
+.book-total.ask {
+  flex-direction: row-reverse;
+  padding: 0 0 0 6px;
+}
+
+.book-ratio {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.book-ratio .track {
+  flex: 1;
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--panel-2);
+}
+
+.book-ratio .track i {
+  flex-basis: 0;
+}
+
+.book-ratio .bid {
+  background: var(--up);
+}
+
+.book-ratio .ask {
+  background: var(--down);
+}
+
+.book-off {
+  margin-top: 6px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.side-tabs {
+  display: flex;
+  margin-bottom: 8px;
+}
+
+.side-tabs button {
+  flex: 1;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  padding: 6px;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.side-tabs button.active.buy {
+  background: var(--up);
+  border-color: var(--up);
+  color: #04140c;
+  font-weight: 700;
+}
+
+.side-tabs button.active.sell {
+  background: var(--down);
+  border-color: var(--down);
+  color: #fff;
+  font-weight: 700;
+}
+
+.order-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.order-symbol {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.order-submit {
+  font-size: 15px;
+}
+
+.order-outcome {
+  overflow-wrap: anywhere;
+}
+
+.unknown-order {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid var(--warn);
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  overflow-wrap: anywhere;
+}
+
+.killswitch.on {
+  border-color: var(--down);
+}
+
+.ks-result ul {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+
+/* ---------- dashboard ---------- */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 45%), 1fr));
+  gap: var(--gap);
+}
+
+.kpi {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+}
+
+.kpi-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.kpi-value {
+  font-size: 17px;
+  font-weight: 600;
+  font-family: var(--mono);
+}
+
+.kpi-sub {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+  font-family: var(--font);
+}
+
+.kpi-notes {
+  margin: 0;
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.bar-cell {
+  width: 40%;
+}
+
+.pnl-bar {
+  display: block;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.pnl-bar.pos {
+  background: var(--up);
+}
+
+.pnl-bar.neg {
+  background: var(--down);
+}
+
+.equity-svg {
+  width: 100%;
+  height: 180px;
+  display: block;
+}
+
+.equity-zero {
+  stroke: var(--border);
+  stroke-dasharray: 4 4;
+}
+
+.equity-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.equity-line.pos {
+  stroke: var(--up);
+}
+
+.equity-line.neg {
+  stroke: var(--down);
+}
+
+.equity-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1280px) {
+  .trade-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(520px, auto) auto auto;
+    grid-template-areas:
+      'chart chart'
+      'market order'
+      'open open';
+  }
+}
+
+@media (max-width: 1180px) {
+  .dash-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .trade-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(520px, auto);
+    grid-template-areas:
+      'chart'
+      'book'
+      'order'
+      'open'
+      'trades';
+  }
+
+  .area-market {
+    display: contents;
+  }
+
+  .area-book {
+    grid-area: book;
+  }
+
+  .area-trades {
+    grid-area: trades;
+    height: 320px;
+  }
+
+  .orderbook {
+    --book-row: 32px;
+    --book-best: 38px;
+  }
+
+  .app-header {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    height: auto;
+    padding: 6px 12px;
+  }
+
+  .nav a {
+    white-space: nowrap;
+  }
+
+  .header-right {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .status-pill {
+    white-space: normal;
+  }
+
+  .email {
+    flex: 1 1 0;
+  }
+}

@@ -1,0 +1,4 @@
+# Copied to a Linux host, also from a Windows checkout: bash rejects CRLF.
+*.sh text eol=lf
+*.service text eol=lf
+*.timer text eol=lf

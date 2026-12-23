@@ -1,0 +1,12 @@
+[Unit]
+Description=Check the tqtr server and alert the operator on Telegram
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /opt/tqtr/scripts/healthcheck.sh
+RuntimeDirectory=tqtr-healthcheck
+RuntimeDirectoryPreserve=yes
+TimeoutStartSec=50
+NoNewPrivileges=yes
+ProtectSystem=strict

@@ -1,0 +1,11 @@
+[Unit]
+Description=Back up the tqtr SQLite database every day
+
+[Timer]
+# 06:30 in Korea, after the regular US session closes in both summer and winter time.
+OnCalendar=*-*-* 21:30:00 UTC
+# Catch up after boot when the VPS was off at that time.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

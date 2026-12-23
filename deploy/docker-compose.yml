@@ -1,0 +1,39 @@
+services:
+  server:
+    image: "${SERVER_IMAGE:?SERVER_IMAGE is required, e.g. ghcr.io/<owner>/tqtr-server:latest}"
+    container_name: tqtr-server
+    restart: unless-stopped
+    expose:
+      - "8080"
+      - "8081"
+    environment:
+      PORT: "8080"
+      SSE_PORT: "8081"
+      DB_PATH: "/data/tqtr.db"
+      TQTR_SECRET_KEY: "${TQTR_SECRET_KEY:?TQTR_SECRET_KEY is required}"
+      TELEGRAM_BOT_TOKEN: "${TELEGRAM_BOT_TOKEN:-}"
+      CF_ACCESS_TEAM_DOMAIN: "${CF_ACCESS_TEAM_DOMAIN:?CF_ACCESS_TEAM_DOMAIN is required}"
+      CF_ACCESS_AUD: "${CF_ACCESS_AUD:?CF_ACCESS_AUD is required}"
+      CF_ACCESS_WEB_AUD: "${CF_ACCESS_WEB_AUD:?CF_ACCESS_WEB_AUD is required}"
+      CF_ACCESS_SERVICE_TOKEN_ID: "${CF_ACCESS_SERVICE_TOKEN_ID:?CF_ACCESS_SERVICE_TOKEN_ID is required}"
+      TQTR_ALLOWED_ORIGINS: "${TQTR_ALLOWED_ORIGINS:?TQTR_ALLOWED_ORIGINS is required, e.g. https://tqtr.example.com}"
+    volumes:
+      - ./data:/data
+    networks:
+      - internal
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: tqtr-cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: "${TUNNEL_TOKEN:?TUNNEL_TOKEN is required}"
+    depends_on:
+      - server
+    networks:
+      - internal
+
+networks:
+  internal:
+    driver: bridge

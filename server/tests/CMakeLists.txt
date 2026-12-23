@@ -1,0 +1,6 @@
+foreach(suite jwt crypto store pnl risk csrf sse config trading ws outage candles routes)
+    add_executable(test_${suite} test_${suite}.cpp)
+    target_link_libraries(test_${suite} PRIVATE tqtr_core)
+    target_include_directories(test_${suite} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    add_test(NAME ${suite} COMMAND test_${suite})
+endforeach()

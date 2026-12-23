@@ -1,0 +1,40 @@
+name: Deploy Scripts Check
+
+on:
+  push:
+    paths:
+      - "deploy/**"
+      - ".github/workflows/deploy.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "deploy/**"
+      - ".github/workflows/deploy.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install sqlite3
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends sqlite3
+
+      - name: Test scripts
+        run: bash deploy/tests/test_scripts.sh
+
+      - name: Test scripts as root (real user switch)
+        run: sudo bash deploy/tests/test_scripts.sh
+
+      - name: Verify systemd units
+        run: |
+          systemd-analyze verify deploy/systemd/* 2>&1 | tee verify.log
+          # Unknown directives are only warnings, so any message about these units fails the job.
+          ! grep tqtr- verify.log

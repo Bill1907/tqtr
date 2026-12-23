@@ -1,0 +1,11 @@
+# Name of your own Pages project, which also becomes <name>.pages.dev.
+name = "my-tqtr-web"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-01-01"
+
+# Pages Function /api/* proxy target (docs/DESIGN.md section 2). Set it to your API host, e.g. "https://tqtr-api.example.com".
+# The proxy sends the service token and the user's login there, so it stays empty until you do: /api then answers
+# 500 proxy-misconfigured.
+# Secrets CF_ACCESS_CLIENT_ID / CF_ACCESS_CLIENT_SECRET are set in the Pages dashboard (Settings > Variables and Secrets).
+[vars]
+TQTR_API_ORIGIN = ""

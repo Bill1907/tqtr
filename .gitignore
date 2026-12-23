@@ -1,0 +1,36 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+# Public: keeps VITE_API_BASE empty in production builds
+!web/.env.production
+# Local secrets of `wrangler pages dev`
+.dev.vars
+.dev.vars.*
+
+# Runtime data (SQLite DB, WAL/SHM/journal) and its backups
+data/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.db.gz
+
+# Build outputs
+build/
+cmake-build-*/
+dist/
+*.tsbuildinfo
+
+# Node & Wrangler
+node_modules/
+.wrangler/
+
+# Logs
+*.log
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
